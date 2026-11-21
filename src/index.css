@@ -1,0 +1,30 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  height: auto;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.layout {
+  max-width: 2000px;
+  margin: auto;
+  width: 100%;
+  min-height: 100vh;
+  height: auto;
+  overflow: visible;
+}

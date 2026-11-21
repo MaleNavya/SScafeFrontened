@@ -1,0 +1,219 @@
+
+.coffee-home {
+  width: 100%;
+  min-height: 600px;
+  padding: 100px 9% 30px;
+  background-image: url("https://erickdc7.github.io/coffee-shop-website-design/image/home-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Admin Action Icons */
+.home-admin-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 5;
+  margin-bottom: 10px;
+}
+
+.home-admin-actions button {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 5px;
+  background: #443;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.home-admin-actions button:hover {
+  background: #a88b65;
+  transform: translateY(-2px);
+}
+
+/* Main Row */
+.coffee-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  min-height: 400px;
+}
+
+/* Left Content */
+.coffee-content {
+  flex: 1;
+  max-width: 550px;
+}
+
+.coffee-content h1 {
+  color: #443;
+  font-size: 45px;
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 1.3;
+  margin-bottom: 15px;
+}
+
+.coffee-content p {
+  color: #776;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+/* Buy Button */
+.coffee-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 1px solid #443;
+  border-radius: 4px;
+  color: #443;
+  background: transparent;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.coffee-btn:hover {
+  background: #443;
+  color: white;
+}
+
+/* Right Coffee Image */
+.coffee-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-coffee-img {
+  height: 350px;
+  max-width: 100%;
+  object-fit: contain;
+  animation: coffeeFloat 4s ease-in-out infinite;
+}
+
+/* Floating Animation */
+@keyframes coffeeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* Bottom Slider */
+.coffee-slider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.coffee-slider img {
+  height: 75px;
+  width: 75px;
+  object-fit: contain;
+  cursor: pointer;
+  padding: 5px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.coffee-slider img:hover,
+.coffee-slider img.active {
+  border: 1px solid #a88b65;
+  transform: translateY(-5px);
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+  .coffee-home {
+    padding: 100px 5% 30px;
+  }
+
+  .coffee-content h1 {
+    font-size: 38px;
+  }
+
+  .main-coffee-img {
+    height: 300px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .coffee-home {
+    padding: 50px 6% 30px;
+  }
+
+  .coffee-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .coffee-content {
+    max-width: 100%;
+  }
+
+  .coffee-content h1 {
+    font-size: 35px;
+  }
+
+  .coffee-image {
+    width: 100%;
+  }
+
+  .main-coffee-img {
+    height: 280px;
+  }
+
+  .coffee-slider {
+    margin-top: 20px;
+    gap: 12px;
+  }
+
+  .home-admin-actions {
+    margin-bottom: 15px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .coffee-content h1 {
+    font-size: 28px;
+  }
+
+  .coffee-content p {
+    font-size: 13px;
+  }
+
+  .main-coffee-img {
+    height: 230px;
+  }
+
+  .coffee-slider img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .home-admin-actions button {
+    width: 34px;
+    height: 34px;
+  }
+}

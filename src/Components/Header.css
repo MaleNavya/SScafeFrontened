@@ -1,0 +1,148 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Header */
+/* Fixed Sticky Header */
+.header {
+  width: 100%;
+  height: 75px;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 7%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #443;
+  font-size: 24px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Navigation */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: #443;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #e87924;
+}
+
+/* Right Side Buttons Container */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Sketchy Coffee Shop Button Style (Only for Book A Table) */
+.header-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #443;
+  padding: 9px 18px;
+  text-decoration: none;
+  font-size: 15px;
+  border: 2px solid #443;
+  border-radius: 95% 4% 97% 5% / 4% 94% 3% 95%;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s linear;
+}
+
+.header-button:hover {
+  border-radius: 4% 95% 6% 95% / 95% 4% 92% 5%;
+  border: 2px dashed #443;
+}
+
+/* Plain Clean Login Button (No sketchy border or hover animation) */
+.table-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  color: #443;
+  padding: 8px 14px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+  display: none;
+  background: none;
+  color: #443;
+  border: none;
+  cursor: pointer;
+  margin-left: 6px;
+}
+
+/* Responsive Design */
+@media (max-width: 850px) {
+  .header {
+    height: 65px;
+    padding: 0 5%;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: white;
+    border-top: 1px solid #eee;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 5%;
+    gap: 18px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .header-button {
+    display: none;
+  }
+}

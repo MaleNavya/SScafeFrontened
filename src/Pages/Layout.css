@@ -1,0 +1,121 @@
+
+/* ==============================
+   GLOBAL RESET
+================================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==============================
+   HTML
+================================ */
+html {
+  width: 100%;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+/* ==============================
+   BODY
+================================ */
+body {
+  width: 100%;
+  min-width: 100%;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  background: #ffffff;
+  overflow-x: hidden;
+}
+
+/* ==============================
+   ROOT
+================================ */
+#root {
+  width: 100%;
+  min-width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==============================
+   MAIN LAYOUT
+================================ */
+.layout {
+  width: 100%;
+  min-width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+/* ==============================
+   MAIN CONTENT
+================================ */
+main {
+  width: 100%;
+  flex: 1;
+}
+
+/* ==============================
+   ALL SECTIONS
+================================ */
+section {
+  width: 100%;
+}
+
+/* ==============================
+   IMAGES AND VIDEOS
+================================ */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ==============================
+   FORM ELEMENTS
+================================ */
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* ==============================
+   HORIZONTAL SCROLL PREVENTION
+================================ */
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+@media screen and (max-width: 768px) {
+  .layout,
+  #root,
+  main,
+  section {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  body {
+    min-height: 100vh;
+  }
+
+  .layout {
+    min-height: 100vh;
+  }
+}

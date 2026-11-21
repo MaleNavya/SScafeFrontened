@@ -1,0 +1,291 @@
+
+/* Review Section */
+
+.reviews {
+  padding: 40px 9% 35px;
+  background: #fff;
+  text-align: center;
+  width: 100%;
+}
+
+/* Heading */
+
+.heading {
+  position: relative;
+  font-size: 70px;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px #aaa99e;
+  margin-bottom: 100px;
+  line-height: 1.2;
+}
+
+.heading span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 32px;
+  color: #494a3a;
+  -webkit-text-stroke: 0;
+  white-space: nowrap;
+}
+
+/* Review Cards */
+
+.review-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Single Review Card */
+
+.review-card {
+  width: 100%;
+  min-height: 285px;
+  padding: 20px 30px;
+
+  border: 1.5px solid #494a3a;
+  border-radius: 5px 15px 5px 15px;
+
+  transform: skew(2deg);
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  color: #494a3a;
+}
+
+/* Customer Image */
+
+.customer-img {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 12px;
+  transform: skew(-2deg);
+}
+
+/* Stars */
+
+.stars {
+  color: #494a3a;
+  font-size: 21px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+/* Review Message */
+
+.review-card p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0 0 12px;
+  transform: skew(-2deg);
+}
+
+.review-card h3 {
+  font-size: 21px;
+  margin: 5px 0;
+  transform: skew(-2deg);
+}
+
+.customer-title {
+  font-size: 15px;
+  margin-top: 5px;
+  transform: skew(-2deg);
+}
+
+/* Quote Marks */
+
+.quote {
+  position: absolute;
+  color: #ccc;
+  font-size: 85px;
+  line-height: 1;
+  font-weight: bold;
+  transform: skew(-2deg);
+}
+
+.quote-left {
+  top: 12px;
+  left: 20px;
+}
+
+.quote-right {
+  bottom: 0;
+  right: 20px;
+}
+
+/* Pagination Dots */
+
+.review-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.review-pagination span {
+  width: 15px;
+  height: 15px;
+  background: #ccc;
+  display: inline-block;
+  cursor: pointer;
+  transition: 0.3s;
+  border-radius: 0;
+}
+
+.review-pagination .active {
+  background: #494a3a;
+}
+
+/* Tablet Responsive */
+
+@media (max-width: 991px) {
+  .reviews {
+    padding: 40px 5%;
+  }
+
+  .heading {
+    font-size: 60px;
+    margin-bottom: 80px;
+  }
+
+  .heading span {
+    font-size: 27px;
+  }
+
+  .review-card {
+    min-height: 300px;
+    padding: 20px 15px;
+  }
+
+  .review-card p {
+    font-size: 14px;
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .reviews {
+    padding: 35px 6%;
+  }
+
+  .heading {
+    font-size: 45px;
+    margin-bottom: 60px;
+  }
+
+  .heading span {
+    font-size: 22px;
+  }
+
+  .review-container {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .review-card {
+    min-height: 280px;
+    padding: 20px;
+  }
+
+  .customer-img {
+    width: 65px;
+    height: 65px;
+  }
+
+  .review-card p {
+    font-size: 14px;
+  }
+
+  .review-card h3 {
+    font-size: 19px;
+  }
+
+  .stars {
+    font-size: 19px;
+  }
+
+  .review-pagination {
+    margin-top: 25px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 480px) {
+  .reviews {
+    padding: 30px 5%;
+  }
+
+  .heading {
+    font-size: 36px;
+    margin-bottom: 55px;
+  }
+
+  .heading span {
+    font-size: 18px;
+  }
+
+  .review-card {
+    min-height: 270px;
+    padding: 15px;
+  }
+
+  .customer-img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .review-card p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .review-card h3 {
+    font-size: 17px;
+  }
+
+  .customer-title {
+    font-size: 13px;
+  }
+
+  .stars {
+    font-size: 17px;
+  }
+
+  .quote {
+    font-size: 60px;
+  }
+
+  .quote-left {
+    left: 8px;
+  }
+
+  .quote-right {
+    right: 8px;
+  }
+
+  .review-pagination {
+    gap: 8px;
+    margin-top: 25px;
+  }
+
+  .review-pagination span {
+    width: 12px;
+    height: 12px;
+  }
+}

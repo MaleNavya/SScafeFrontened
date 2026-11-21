@@ -1,0 +1,122 @@
+@import url(https://erickdc7.github.io/coffee-shop-website-design/image/book-bg.jpg);
+
+:root {
+  --main-color: #443;
+  --border-radius: 95% 4% 97% 5% / 4% 94% 3% 95%;
+  --border-radius-hover: 4% 95% 6% 95% / 95% 4% 92% 5%;
+  --border: 0.12rem solid var(--main-color);
+  --border-hover: 0.12rem dashed var(--main-color);
+}
+
+.book {
+  width: 100%;
+  padding: 5rem 4%;
+  font-family: 'Poppins', sans-serif;
+  color: var(--main-color);
+  background-color: #e6e3de;
+  background-image: 
+    radial-gradient(circle at 75% 65%, rgba(196, 178, 162, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 25% 30%, rgba(210, 205, 198, 0.5) 0%, transparent 50%),
+    url('https://erickdc7.github.io/coffee-shop-website-design/image/book-bg.jpg');
+  background-size: cover;
+  box-sizing: border-box;
+}
+
+/* Layered Heading */
+.book .heading {
+  font-size: 5rem;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 0.08rem rgba(68, 68, 51, 0.25);
+  letter-spacing: 0.2rem;
+  text-align: center;
+  pointer-events: none;
+  position: relative;
+  margin-bottom: 3rem;
+  line-height: 1;
+}
+
+.book .heading span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  color: var(--main-color);
+  -webkit-text-stroke: 0;
+  font-size: 1.9rem;
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 600;
+}
+
+/* Hand-Drawn Outer Form Box */
+.book form {
+  margin: 0 auto;
+  max-width: 36rem;
+  border: var(--border);
+  border-radius: var(--border-radius);
+  padding: 2rem 2.2rem;
+  background: transparent;
+}
+
+/* Form Input Fields */
+.book form .box {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 0.35rem;
+  font-size: 0.95rem;
+  font-family: 'Poppins', sans-serif;
+  background: none;
+  border: 0.1rem solid var(--main-color);
+  color: var(--main-color);
+  margin-bottom: 1.1rem;
+  box-sizing: border-box;
+  outline: none;
+  transition: border 0.2s ease;
+}
+
+.book form .box::placeholder {
+  color: #666;
+}
+
+.book form .box:focus {
+  border: 0.12rem dashed var(--main-color);
+}
+
+.book form textarea.box {
+  height: 9.5rem;
+  resize: none;
+}
+
+/* Left-Aligned Hand-Drawn Submit Button */
+.book form .btn {
+  display: inline-block;
+  padding: 0.65rem 1.6rem;
+  border: var(--border);
+  border-radius: var(--border-radius);
+  color: var(--main-color);
+  background: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.2s linear;
+}
+
+.book form .btn:hover {
+  border: var(--border-hover);
+  border-radius: var(--border-radius-hover);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .book .heading {
+    font-size: 3.2rem;
+  }
+  .book .heading span {
+    font-size: 1.4rem;
+  }
+  .book form {
+    padding: 1.5rem;
+  }
+}

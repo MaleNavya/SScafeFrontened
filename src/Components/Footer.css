@@ -1,0 +1,89 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+:root {
+  --main-color: #443322;
+}
+
+.footer {
+  width: 100%;
+  padding: 2rem 9% 2.5rem;
+  background: #fff;
+  font-family: 'Poppins', sans-serif;
+  color: var(--main-color);
+}
+
+/* Four column layout */
+.footer .box-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.footer .box-container .box h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--main-color);
+  margin-bottom: 1.2rem;
+}
+
+.footer .box-container .box a {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #555;
+  padding: 0.55rem 0;
+  text-decoration: none;
+  transition: 0.2s linear;
+}
+
+.footer .box-container .box a i {
+  width: 1.4rem;
+  color: var(--main-color);
+  font-size: 0.9rem;
+  transition: 0.2s linear;
+}
+
+.footer .box-container .box a:hover {
+  color: var(--main-color);
+}
+
+.footer .box-container .box a:hover i {
+  padding-right: 0.8rem;
+}
+
+/* Copyright */
+.footer .credit {
+  text-align: center;
+  font-size: 1.15rem;
+  color: var(--main-color);
+  margin-top: 2rem;
+  padding-top: 1rem;
+}
+
+.footer .credit span {
+  border-bottom: 0.1rem dashed var(--main-color);
+  padding-bottom: 0.15rem;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  .footer .box-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .footer {
+    padding: 3rem 5% 2rem;
+  }
+
+  .footer .box-container {
+    grid-template-columns: 1fr;
+  }
+
+  .footer .credit {
+    font-size: 1rem;
+  }
+}
