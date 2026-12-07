@@ -14,7 +14,7 @@ import { isLoggedIn } from "../Services/AuthService";
 import "./Layout.css";
 
 function Layout() {
-  const [loggedIn, setLoggedIn] = useState(isLoggedIn());
+  const [loggedIn, setLoggedIn] = useState<boolean>(isLoggedIn());
 
   return (
     <div className="layout">

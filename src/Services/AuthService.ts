@@ -13,8 +13,31 @@ const api = axios.create({
   timeout: 15000,
 });
 
+// API response types
+interface UserData {
+  token?: string;
+  accessToken?: string;
+  name?: string;
+  [key: string]: unknown;
+}
+
+interface LoginResponse {
+  data?: UserData;
+  token?: string;
+  accessToken?: string;
+  message?: string;
+}
+
+interface ErrorResponse {
+  message?: string;
+  title?: string;
+}
+
 // LOGIN API
-export const loginUser = async (email, password) => {
+export const loginUser = async (
+  email: string,
+  password: string
+): Promise<UserData> => {
   try {
     const formattedEmail = email.trim();
 
@@ -24,7 +47,7 @@ export const loginUser = async (email, password) => {
     }
 
     // Call backend login endpoint
-    const response = await api.post(
+    const response = await api.post<LoginResponse>(
       "/gateway/user/Auth/login",
       {
         email: formattedEmail,
@@ -35,7 +58,10 @@ export const loginUser = async (email, password) => {
     const result = response.data;
 
     // Extract user data
-    const user = result.data || result;
+    const user: UserData =
+  result.data && typeof result.data === "object"
+    ? result.data
+    : result as UserData;
 
     // Extract authentication token
     const token =
@@ -60,37 +86,45 @@ export const loginUser = async (email, password) => {
 
     return user;
 
-  } catch (error) {
-    console.error(
-      "Login Error:",
-      error.response?.data || error
-    );
+  } catch (error: unknown) {
+    console.error("Login Error:", error);
 
-    if (error.response) {
-      throw new Error(
-        error.response.data?.message ||
-        error.response.data?.title ||
-        `Server error: ${error.response.status}`
+    if (axios.isAxiosError<ErrorResponse>(error)) {
+      console.error(
+        "Backend Error:",
+        error.response?.data || error.message
       );
+
+      if (error.response) {
+        throw new Error(
+          error.response.data?.message ||
+          error.response.data?.title ||
+          `Server error: ${error.response.status}`
+        );
+      }
+
+      if (error.code === "ERR_NETWORK") {
+        throw new Error(
+          "Cannot connect to backend. Please check your server."
+        );
+      }
     }
 
-    if (error.code === "ERR_NETWORK") {
-      throw new Error(
-        "Cannot connect to backend. Please check your server."
-      );
+    if (error instanceof Error) {
+      throw error;
     }
 
-    throw error;
+    throw new Error("An unexpected login error occurred");
   }
 };
 
 // CHECK LOGIN STATUS
-export const isLoggedIn = () => {
+export const isLoggedIn = (): boolean => {
   return Boolean(localStorage.getItem("token"));
 };
 
 // LOGOUT USER
-export const logoutUser = () => {
+export const logoutUser = (): void => {
   localStorage.removeItem("token");
   localStorage.removeItem("username");
 };
