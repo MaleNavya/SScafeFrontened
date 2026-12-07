@@ -2,283 +2,569 @@
 /* Google Font - Poppins */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
-/* Global CSS */
+/* =========================================
+   GLOBAL CSS
+========================================= */
+
 * {
-  font-family: 'Poppins', sans-serif;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  outline: none;
-  text-decoration: none;
-  text-transform: capitalize;
-  transition: all .2s linear;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: none;
+    text-decoration: none;
+    text-transform: capitalize;
+    transition: all .2s linear;
 }
 
 /* CSS Variables */
 :root {
-  --main-color: #443;
-  --border-radius: 95% 4% 97% 5% / 4% 94% 3% 95%;
-  --border-radius-hover: 4% 95% 6% 95% / 95% 4% 92% 5%;
-  --border: .2rem solid var(--main-color);
-  --border-hover: .2rem dashed var(--main-color);
+    --main-color: #443;
+    --text-color: #443f32;
+    --light-color: #777;
+    --background-color: #fff;
+    --feature-background: #f4f0e9;
+
+    --border-radius: 95% 4% 97% 5% / 4% 94% 3% 95%;
+    --border-radius-hover: 4% 95% 6% 95% / 95% 4% 92% 5%;
+
+    --border: .2rem solid var(--main-color);
+    --border-hover: .2rem dashed var(--main-color);
 }
 
 /* Image Overflow */
 img {
-  overflow-clip-margin: content-box;
-  overflow: clip;
+    overflow-clip-margin: content-box;
+    overflow: clip;
 }
 
-/* About Section - Full Width */
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
 .about {
-  width: 100%;
-  max-width: 100%;
-  padding: 50px 3%;
-  margin: 0;
-  background: #fff;
+    width: 100%;
+    max-width: 100%;
+    padding: 50px 3%;
+    margin: 0;
+    background: var(--background-color);
 }
 
-/* Heading */
+/* About Heading */
 .about .heading {
-  position: relative;
-  text-align: center;
-  font-size: 82px;
-  font-weight: 700;
-  color: transparent;
-  -webkit-text-stroke: 1px #aaa69d;
-  text-transform: uppercase;
-  margin-bottom: 85px;
-  line-height: 1;
+    position: relative;
+    text-align: center;
+    font-size: 82px;
+    font-weight: 700;
+    color: transparent;
+    -webkit-text-stroke: 1px #aaa69d;
+    text-transform: uppercase;
+    margin-bottom: 85px;
+    line-height: 1;
 }
 
 .about .heading span {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  display: block;
-  width: 100%;
-  font-size: 30px;
-  font-weight: 700;
-  color: #443f32;
-  -webkit-text-stroke: 0;
-  text-transform: capitalize;
-  white-space: nowrap;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: block;
+    width: 100%;
+
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text-color);
+
+    -webkit-text-stroke: 0;
+    text-transform: capitalize;
+    white-space: nowrap;
 }
 
-/* Main Row - Full Width */
+/* =========================================
+   ABOUT ROW
+========================================= */
+
 .about .row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  gap: 35px;
-  flex-wrap: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    gap: 35px;
+    flex-wrap: nowrap;
 }
 
-/* Image */
+/* About Image */
 .about .row .image {
-  flex: 1 1 50%;
-  width: 50%;
-  min-width: 0;
-  text-align: center;
+    flex: 1 1 50%;
+    width: 50%;
+    min-width: 0;
+    text-align: center;
 }
 
 .about .row .image img {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: 540px;
-  object-fit: cover;
-  border-radius: var(--border-radius);
-  padding: 0;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  transition: .3s ease;
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: 500px;
+
+    object-fit: cover;
+
+    border-radius: var(--border-radius);
+
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    transition: .3s ease;
 }
 
 .about .row .image img:hover {
-  transform: scale(1.02);
-  border-radius: var(--border-radius-hover);
+    transform: scale(1.02);
+    border-radius: var(--border-radius-hover);
 }
 
-/* Content */
+/* =========================================
+   ABOUT CONTENT
+========================================= */
+
 .about .row .content {
-  flex: 1 1 50%;
-  width: 50%;
-  min-width: 0;
+    flex: 1 1 50%;
+    width: 50%;
+    min-width: 0;
 }
 
 .about .row .content h3 {
-  font-size: 29px;
-  color: #443f32;
-  margin-bottom: 18px;
+    font-size: 29px;
+    color: var(--text-color);
+    margin-bottom: 18px;
 }
 
 .about .row .content p {
-  font-size: 15px;
-  color: #555;
-  line-height: 1.8;
-  margin-bottom: 22px;
+    font-size: 15px;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 22px;
 }
 
 /* Read More Button */
 .about .btn {
-  display: inline-block;
-  padding: 12px 17px;
-  background: transparent;
-  color: #443f32;
-  border: var(--border);
-  border-radius: 0;
-  text-decoration: none;
-  font-size: 16px;
-  transition: .3s ease;
+    display: inline-block;
+
+    padding: 12px 17px;
+
+    background: transparent;
+    color: var(--text-color);
+
+    border: var(--border);
+    border-radius: 0;
+
+    text-decoration: none;
+    font-size: 16px;
+
+    transition: .3s ease;
 }
 
 .about .btn:hover {
-  border: var(--border-hover);
-  border-radius: var(--border-radius-hover);
+    border: var(--border-hover);
+    border-radius: var(--border-radius-hover);
 }
 
-/* Feature Boxes */
+/* =========================================
+   ABOUT FEATURE CONTAINER
+========================================= */
+
 .about .icons-container {
-  display: flex;
-  width: 100%;
-  gap: 15px;
-  margin-top: 30px;
-  flex-wrap: nowrap;
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+
+    width: 100%;
+    margin-top: 30px;
+
+    align-items: stretch;
 }
+
+/* =========================================
+   PROFESSIONAL FEATURE CARDS
+========================================= */
 
 .about .icons {
-  flex: 1;
-  min-width: 0;
-  padding: 18px 10px;
-  text-align: center;
-  background: #fff;
-  border: var(--border);
-  border-radius: var(--border-radius);
-  transition: .3s ease;
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 260px;
+
+    padding: 32px 14px 22px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    text-align: center;
+
+    background: #fff;
+
+    border: 1px solid #b5aa99;
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 12px rgba(68, 63, 50, 0.06);
+
+    transition: all .3s ease;
 }
 
+/* Feature Hover */
 .about .icons:hover {
-  border: var(--border-hover);
-  border-radius: var(--border-radius-hover);
-  transform: translateY(-5px);
+    transform: translateY(-6px);
+
+    border-color: var(--main-color);
+    border-radius: 15px;
+
+    box-shadow: 0 10px 25px rgba(68, 63, 50, 0.13);
 }
 
-/* Icons */
+/* =========================================
+   FEATURE ICON WRAPPER
+========================================= */
+
 .about .icons .icon-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 10px;
+    width: 60px;
+    height: 60px;
+    min-height: 60px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 17px;
+
+    background: var(--feature-background);
+
+    border-radius: 50%;
+
+    transition: .3s ease;
 }
+
+/* Icon Hover */
+.about .icons:hover .icon-wrapper {
+    background: #e9e1d4;
+}
+
+/* Feature Icon */
+.about .icons .icon-wrapper i,
+.about .icons .icon-wrapper svg {
+    font-size: 27px;
+
+    width: 27px;
+    height: 27px;
+
+    color: var(--main-color);
+}
+
+/* =========================================
+   FEATURE HEADING
+========================================= */
 
 .about .icons h3 {
-  font-size: 16px;
-  color: #443f32;
-  margin: 0;
-  white-space: nowrap;
-}
-
-/* Responsive - Tablet */
-@media (max-width: 991px) {
-  .about {
-    padding: 45px 3%;
-  }
-
-  .about .heading {
-    font-size: 65px;
-    margin-bottom: 70px;
-  }
-
-  .about .row {
-    gap: 25px;
-  }
-
-  .about .row .image img {
-    height: 420px;
-  }
-
-  .about .row .content h3 {
-    font-size: 25px;
-  }
-
-  .about .icons-container {
-    flex-wrap: wrap;
-  }
-}
-
-/* Responsive - Mobile */
-@media (max-width: 768px) {
-  .about {
-    padding: 40px 4%;
-  }
-
-  .about .heading {
-    font-size: 55px;
-    margin-bottom: 60px;
-  }
-
-  .about .heading span {
-    font-size: 23px;
-  }
-
-  .about .row {
-    flex-direction: column;
-    gap: 30px;
-  }
-
-  .about .row .image,
-  .about .row .content {
     width: 100%;
-    flex: 1 1 100%;
-  }
 
-  .about .row .image img {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-  }
+    font-size: 16px;
+    font-weight: 700;
 
-  .about .row .content h3 {
-    font-size: 24px;
-  }
+    line-height: 1.5;
 
-  .about .icons-container {
-    flex-wrap: wrap;
-  }
+    color: var(--text-color);
 
-  .about .icons {
-    flex: 1 1 40%;
-  }
+    margin: 0 0 12px;
+
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
-/* Small Mobile */
-@media (max-width: 480px) {
-  .about {
-    padding: 35px 4%;
-  }
+/* =========================================
+   FEATURE DESCRIPTION
+========================================= */
 
-  .about .heading {
-    font-size: 43px;
-    margin-bottom: 50px;
-  }
+.about .icons p {
+    width: 100%;
 
-  .about .heading span {
-    font-size: 19px;
-  }
+    font-size: 12px;
+    font-weight: 400;
 
-  .about .icons-container {
-    gap: 10px;
-  }
+    line-height: 1.8;
 
-  .about .icons {
-    flex: 1 1 40%;
-  }
+    color: var(--light-color);
 
-  .about .icons h3 {
+    margin: 0;
+
+    text-align: center;
+}
+
+/* =========================================
+   EDIT / DELETE ACTIONS
+========================================= */
+
+.about .icons .edit-delete,
+.about .icons .feature-actions {
+    position: absolute;
+
+    top: 9px;
+    right: 9px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    z-index: 5;
+}
+
+.about .icons .edit-delete i,
+.about .icons .feature-actions i {
     font-size: 13px;
-  }
+
+    color: #777;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+.about .icons .edit-delete i:hover,
+.about .icons .feature-actions i:hover {
+    color: var(--main-color);
+    transform: scale(1.15);
+}
+
+/* =========================================
+   ADD FEATURE CARD
+========================================= */
+
+.about .add-feature {
+    min-height: 260px;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: #faf9f6;
+
+    border: 1px dashed #a99e8c;
+    border-radius: 15px;
+
+    cursor: pointer;
+
+    text-align: center;
+
+    transition: all .3s ease;
+}
+
+.about .add-feature:hover {
+    background: #f1ede6;
+
+    border-color: var(--main-color);
+
+    transform: translateY(-6px);
+}
+
+.about .add-feature i {
+    font-size: 30px;
+
+    color: var(--main-color);
+
+    margin-bottom: 12px;
+}
+
+.about .add-feature h3 {
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: var(--text-color);
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+
+    .about {
+        padding: 45px 3%;
+    }
+
+    .about .heading {
+        font-size: 65px;
+        margin-bottom: 70px;
+    }
+
+    .about .row {
+        gap: 25px;
+    }
+
+    .about .row .image img {
+        height: 420px;
+    }
+
+    .about .row .content h3 {
+        font-size: 25px;
+    }
+
+    /* Feature Cards */
+    .about .icons-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .about .icons {
+        min-height: 245px;
+        padding: 32px 12px 20px;
+    }
+
+    .about .icons h3 {
+        font-size: 15px;
+    }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .about {
+        padding: 40px 4%;
+    }
+
+    .about .heading {
+        font-size: 55px;
+        margin-bottom: 60px;
+    }
+
+    .about .heading span {
+        font-size: 23px;
+    }
+
+    /* About Row */
+    .about .row {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .about .row .image,
+    .about .row .content {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+    .about .row .image img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .about .row .content h3 {
+        font-size: 24px;
+    }
+
+    /* Feature Cards */
+    .about .icons-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .about .icons {
+        min-height: 230px;
+        padding: 32px 12px 20px;
+    }
+
+    .about .icons .icon-wrapper {
+        width: 55px;
+        height: 55px;
+        min-height: 55px;
+    }
+
+    .about .icons .icon-wrapper i,
+    .about .icons .icon-wrapper svg {
+        font-size: 24px;
+        width: 24px;
+        height: 24px;
+    }
+
+    .about .icons h3 {
+        font-size: 14px;
+    }
+
+    .about .icons p {
+        font-size: 12px;
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .about {
+        padding: 35px 4%;
+    }
+
+    .about .heading {
+        font-size: 43px;
+        margin-bottom: 50px;
+    }
+
+    .about .heading span {
+        font-size: 19px;
+    }
+
+    /* Feature Cards */
+    .about .icons-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .about .icons {
+        min-height: 220px;
+        padding: 30px 20px;
+    }
+
+    .about .icons .icon-wrapper {
+        width: 60px;
+        height: 60px;
+        min-height: 60px;
+    }
+
+    .about .icons h3 {
+        font-size: 17px;
+    }
+
+    .about .icons p {
+        font-size: 13px;
+    }
+
+    .about .add-feature {
+        min-height: 180px;
+    }
+
 }

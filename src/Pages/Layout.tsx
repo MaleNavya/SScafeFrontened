@@ -9,27 +9,22 @@ import Review from "./Review";
 import Booking from "./Booking";
 import Footer from "../Components/Footer";
 
+import { isLoggedIn } from "../Services/AuthService";
+
 import "./Layout.css";
 
 function Layout() {
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    () => Boolean(localStorage.getItem("token"))
-  );
-
-  // Receive login/logout changes from Header
-  const handleAuthChange = (status) => {
-    setIsLoggedIn(status);
-  };
+  const [loggedIn, setLoggedIn] = useState(isLoggedIn());
 
   return (
     <div className="layout">
-      <Header onAuthChange={handleAuthChange} />
+      <Header onAuthChange={setLoggedIn} />
 
       <main>
-        <Home isLoggedIn={isLoggedIn} />
-        <About isLoggedIn={isLoggedIn} />
-        <Menu isLoggedIn={isLoggedIn} />
-        <Review isLoggedIn={isLoggedIn} />
+        <Home isLoggedIn={loggedIn} />
+        <About isLoggedIn={loggedIn} />
+        <Menu isLoggedIn={loggedIn} />
+        <Review isLoggedIn={loggedIn} />
         <Booking />
       </main>
 

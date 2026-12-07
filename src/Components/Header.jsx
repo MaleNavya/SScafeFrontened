@@ -19,38 +19,21 @@ function Header({ onAuthChange }) {
     const result = await Swal.fire({
       title: "Login",
       html: `
-        <input
-          id="login-email"
-          class="swal2-input"
-          type="email"
-          placeholder="Email"
-          autocomplete="email"
-        />
+        <input id="login-email" class="swal2-input"
+          type="email" placeholder="Email" />
 
-        <input
-          id="login-password"
-          class="swal2-input"
-          type="password"
-          placeholder="Password"
-          autocomplete="current-password"
-        />
+        <input id="login-password" class="swal2-input"
+          type="password" placeholder="Password" />
       `,
       showCancelButton: true,
       confirmButtonText: "Login",
-      cancelButtonText: "Cancel",
       confirmButtonColor: "#e87924",
       focusConfirm: false,
 
       preConfirm: () => {
         const popup = Swal.getPopup();
-
-        const email = popup
-          .querySelector("#login-email")
-          .value.trim();
-
-        const password = popup
-          .querySelector("#login-password")
-          .value;
+        const email = popup.querySelector("#login-email").value.trim();
+        const password = popup.querySelector("#login-password").value;
 
         if (!email || !password) {
           Swal.showValidationMessage(
@@ -66,17 +49,15 @@ function Header({ onAuthChange }) {
     if (!result.isConfirmed) return;
 
     try {
-      // Connect to ASP.NET Core API
       await loginUser(
         result.value.email,
         result.value.password
       );
 
       setLoggedIn(true);
-
       onAuthChange?.(true);
 
-      Swal.fire({
+      await Swal.fire({
         icon: "success",
         title: "Login Successful",
         text: "Welcome to SSCafe!",
@@ -87,10 +68,7 @@ function Header({ onAuthChange }) {
       Swal.fire({
         icon: "error",
         title: "Login Failed",
-        text:
-          error.response?.data?.message ||
-          error.message ||
-          "Invalid email or password",
+        text: error.message || "Login failed",
         confirmButtonColor: "#e87924",
       });
     }
@@ -109,7 +87,6 @@ function Header({ onAuthChange }) {
     if (!result.isConfirmed) return;
 
     logoutUser();
-
     setLoggedIn(false);
     onAuthChange?.(false);
 
@@ -123,36 +100,20 @@ function Header({ onAuthChange }) {
 
   return (
     <header className="header">
-
       <a href="/" className="logo">
         <span>SSCafe</span>
         <Coffee size={26} />
       </a>
 
       <nav className={menuOpen ? "nav-links active" : "nav-links"}>
-        <a href="#home" onClick={() => setMenuOpen(false)}>
-          Home
-        </a>
-
-        <a href="#about" onClick={() => setMenuOpen(false)}>
-          About
-        </a>
-
-        <a href="#menu" onClick={() => setMenuOpen(false)}>
-          Menu
-        </a>
-
-        <a href="#review" onClick={() => setMenuOpen(false)}>
-          Review
-        </a>
-
-        <a href="#book" onClick={() => setMenuOpen(false)}>
-          Book
-        </a>
+        <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
+        <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+        <a href="#menu" onClick={() => setMenuOpen(false)}>Menu</a>
+        <a href="#review" onClick={() => setMenuOpen(false)}>Review</a>
+        <a href="#book" onClick={() => setMenuOpen(false)}>Book</a>
       </nav>
 
       <div className="header-actions">
-
         <a href="#book" className="header-button">
           Book A Table
         </a>
@@ -162,10 +123,7 @@ function Header({ onAuthChange }) {
           onClick={loggedIn ? handleLogout : handleLogin}
         >
           <LogIn size={16} />
-
-          <span>
-            {loggedIn ? "Logout" : "Login"}
-          </span>
+          <span>{loggedIn ? "Logout" : "Login"}</span>
         </button>
 
         <button
@@ -173,13 +131,8 @@ function Header({ onAuthChange }) {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle navigation"
         >
-          {menuOpen ? (
-            <X size={24} />
-          ) : (
-            <Menu size={24} />
-          )}
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
-
       </div>
     </header>
   );
